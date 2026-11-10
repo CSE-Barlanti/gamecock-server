@@ -1,24 +1,107 @@
-const mongoose = require("mongoose");
+const express = require("express");
+const cors = require("cors");
+const app = express();
+app.use(express.static("public"));
+app.use(express.json());
+app.use(cors());
 
-//testdb is name of database, it will automatically make it
-mongoose
-  .connect("mongodb+srv://dean242:Gamecock2026@c.pfnnxcr.mongodb.net/")
-  .then(() => console.log("Connected to mongodb..."))
-  .catch((err) => console.error("could not connect ot mongodb...", err));
+let players = [
+    {
+        "_id": 1,
+        "name": "Dylan Stewart",
+        "number": 6,
+        "position": "Defensive End",
+        "height": "6'5\"",
+        "weight": 250,
+        "year": "Junior",
+        "hometown": "Washington, D.C.",
+        "image": "DylanStewart.webp"
+    },
+    {
+        "_id": 2,
+        "name": "Lenorris Sellers",
+        "number": 16,
+        "position": "Quarterback",
+        "height": "6'3\"",
+        "weight": 210,
+        "year": "Senior",
+        "hometown": "Florence, SC",
+        "image": "LenorrisSellers.webp"
+    },
+    {
+        "_id": 3,
+        "name": "Nyck Harbor",
+        "number": 8,
+        "position": "Wide Receiver",
+        "height": "6'5\"",
+        "weight": 239,
+        "year": "Senior",
+        "hometown": "Washington, D.C.",
+        "image": "NyckHarbor.webp"
+    },
+    {
+        "_id": 4,
+        "name": "Isaiah Augustave",
+        "number": 4,
+        "position": "Running Back",
+        "height": "6'0\"",
+        "weight": 215,
+        "year": "Junior",
+        "hometown": "Washington, D.C.",
+        "image": "IsaiahAugustave.webp"
+    },
+    {
+        "_id": 5,
+        "name": "Mazeo Bennett Jr.",
+        "number": 3,
+        "position": "Wide Receiver",
+        "height": "5'10\"",
+        "weight": 200,
+        "year": "Junior",
+        "hometown": "Greenville, SC",
+        "image": "MazeoBennett.webp"
+    },
+    {
+        "_id": 6,
+        "name": "Judge Collier",
+        "number": 8,
+        "position": "Defensive Back",
+        "height": "6'0\"",
+        "weight": 208,
+        "year": "Junior",
+        "hometown": "Rock Hill, SC",
+        "image": "JudgeCollier.webp"
+    },
+    {
+        "_id": 7,
+        "name": "Gerald Kilgore",
+        "number": 1,
+        "position": "Safety",
+        "height": "6'0\"",
+        "weight": 208,
+        "year": "Redshirt Senior",
+        "hometown": "Eatonton, GA",
+        "image": "GeraldKilgore.webp"
+    },
+    {
+        "_id": 8,
+        "name": "Josiah Thompson",
+        "number": 74,
+        "position": "Offensive Tackle",
+        "height": "6'7\"",
+        "weight": 305,
+        "year": "Junior",
+        "hometown": "Dillon, SC",
+        "image": "JosiahThompson.webp"
+    }
+];
 
-const schema = new mongoose.Schema({
-  name: String,
+app.get("/api/players", (req, res) => {
+    res.send(players);
 });
 
-async function createMessage() {
-  const result = await message.save();
-  console.log(result);
-}
+const port = process.env.PORT || 3001;
 
-//this creates a Message class in our app
-const Message = mongoose.model("Message", schema);
-const message = new Message({
-  name: "Hello World",
+app.listen(port, () => {
+    console.log("Server is up and running on port " + port);
 });
-
-createMessage();
