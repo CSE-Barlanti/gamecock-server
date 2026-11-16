@@ -5,6 +5,20 @@ app.use(express.static("public"));
 app.use(express.json());
 app.use(cors());
 
+const multer = require("multer");
+const Joi = require("joi");
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "./public/images/");
+  },
+  filename: (req, file, cb) => {
+    cb(null, file.originalname);
+  },
+});
+
+const upload = multer({ storage: storage });
+
 let players = [
     {
         "_id": 1,
@@ -96,8 +110,49 @@ let players = [
     }
 ];
 
+const validatePlayer = (player) => {
+  const schema = Joi.object({
+    _id: Joi.allow(""),
+    name: Joi.string().min(3).required(),
+    number: Joi.number().min(0).max(99).required(),
+    position: Joi.string().min(3).required(),
+    height: Joi.string().required(),
+    weight: Joi.number().min(100).max(400).required(),
+    year: Joi.string().required(),
+    hometown: Joi.string().min(3).required(),
+  });
+  return schema.validate(player);
+};
+
 app.get("/api/players", (req, res) => {
     res.send(players);
+});
+
+app.post("/api/players", upload.single("img"), (req, res) => {
+  const result = validatePlayer(req.body);
+
+  if (result.error) {
+    res.status(400).send(result.error.details[0].message);
+    return;
+  }
+
+  const player = {
+    _id: players.length + 1,
+    name: req.body.name,
+    number: req.body.number,
+    position: req.body.position,
+    height: req.body.height,
+    weight: req.body.weight,
+    year: req.body.year,
+    hometown: req.body.hometown,
+  };
+
+  if (req.file) {
+    player.image = req.file.filename;
+  }
+
+  players.push(player);
+  res.status(200).send(player);
 });
 
 const port = process.env.PORT || 3001;
