@@ -155,8 +155,56 @@ app.post("/api/players", upload.single("img"), (req, res) => {
   res.status(200).send(player);
 });
 
+app.put("/api/players/:id", upload.single("img"), (req, res) => {
+    const player = players.find((p) => p._id === parseInt(req.params.id));
+
+    if(!player){
+        res.status(404).send("Player with that id was not found");
+        return;
+    }
+
+    const result = validatePlayer(req.body);
+    if(result.error){
+        res.status(400).send(result.error.details[0].message);
+        return;
+    }
+
+    player.name = req.body.name;
+    player.number = req.body.number;
+    player.position = req.body.position;
+    player.height = req.body.height;
+    player.weight = req.body.weight;
+    player.year = req.body.year;
+    player.hometown = req.body.hometown;
+
+    if(req.file){
+        player.image = req.file.filename;
+    }
+
+    res.status(200).send(player);
+});
+
+app.delete("/api/players/:id", (req, res) => {
+    const player = players.find((p) => p._id === parseInt(req.params.id));
+
+    if(!player){
+        res.status(404).send("Player with that id was not found");
+        return;
+    }
+
+    const index = players.indexOf(player);
+    players.splice(index, 1);
+
+    res.status(200).send(player);
+});
+
 const port = process.env.PORT || 3001;
 
 app.listen(port, () => {
     console.log("Server is up and running on port " + port);
 });
+
+
+
+
+
