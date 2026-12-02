@@ -7,6 +7,8 @@ app.use(cors());
 
 const multer = require("multer");
 const Joi = require("joi");
+const mongoose = require("mongoose");
+require("dotenv").config();
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -137,7 +139,7 @@ app.post("/api/players", upload.single("img"), (req, res) => {
   }
 
   const player = {
-    _id: players.length + 1,
+    _id: Date.now(),
     name: req.body.name,
     number: req.body.number,
     position: req.body.position,
